@@ -1,0 +1,37 @@
+.storybook-stage {
+  padding: 24px;
+}
+
+.storybook-table-scroll {
+  overflow-x: auto;
+}
+
+.storybook-table {
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.storybook-table th,
+.storybook-table td {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.storybook-calendar-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.storybook-selection {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.storybook-selection output {
+  display: block;
+  margin-block-start: 8px;
+  font-weight: 400;
+}
