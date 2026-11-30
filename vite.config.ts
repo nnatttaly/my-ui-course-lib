@@ -1,10 +1,14 @@
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [react(), vanillaExtractPlugin()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
+  },
   // `vite build --mode lib` собирает библиотеку вместо демо-приложения
   ...(mode === 'lib' && {
     build: {
