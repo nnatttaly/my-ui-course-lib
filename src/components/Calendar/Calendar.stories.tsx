@@ -34,41 +34,36 @@ const meta = {
   },
   argTypes: {
     value: {
-      description: "Выбранная дата или null. Значением управляет родитель.",
+      description: "Выбранная дата; null — без выбора.",
       table: { type: { summary: "Date | null" } },
     },
     onValueChange: {
-      description:
-        "Получает выбранную дату. Передайте её в состояние родителя.",
+      description: "Вызывается при выборе даты; обновите value.",
       table: { type: { summary: "(date: Date) => void" } },
     },
     month: {
-      description:
-        "Показанный месяц. Без пропса календарь управляет им сам, начиная с value или сегодняшней даты.",
+      description: "Показанный месяц. Без пропса управляется автоматически.",
       table: { type: { summary: "Date" } },
     },
     onMonthChange: {
       description:
-        "Вызывается при смене показанного месяца и получает его первое число. При переданном month обновляйте его здесь.",
+        "Первое число нового месяца; при заданном month обновите его.",
       table: { type: { summary: "(month: Date) => void" } },
     },
     minDate: {
-      description:
-        "Минимальная доступная дата включительно. Время суток не учитывается.",
+      description: "Нижняя граница включительно, без учёта времени.",
       table: { type: { summary: "Date" } },
     },
     maxDate: {
-      description:
-        "Максимальная доступная дата включительно. Время суток не учитывается.",
+      description: "Верхняя граница включительно, без учёта времени.",
       table: { type: { summary: "Date" } },
     },
     isDateDisabled: {
-      description: "Дополнительно запрещает выбор дня, если возвращает true.",
+      description: "Запрещает выбор даты при true.",
       table: { type: { summary: "(date: Date) => boolean" } },
     },
     autoFocus: {
-      description:
-        "Устанавливает фокус на день при первом появлении календаря.",
+      description: "Фокус на дне при появлении календаря.",
       table: { defaultValue: { summary: "false" } },
     },
   },
@@ -77,10 +72,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Календарь для выбора одной даты с листанием месяцев и кнопкой «Сегодня». " +
-          "Листание не меняет выбранную дату. ThemeProvider задаёт светлую или тёмную тему, " +
-          "LocaleContext — язык, начало недели и направление текста. Доступны ruRU, enUS и arEG (RTL). " +
-          "С клавиатуры: стрелки перемещают фокус, Enter или пробел выбирают день.",
+          "Выбор одной даты с листанием месяцев. Две темы и локали ru-RU, en-US, ar-EG (RTL).",
       },
       argTypes: {
         include: [

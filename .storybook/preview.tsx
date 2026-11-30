@@ -23,7 +23,7 @@ const preview: Preview = {
           <Title />
           <Description />
           <h2>Пример использования</h2>
-          <p>Код примера можно целиком вставить в src/App.tsx.</p>
+          <p>Готовый код для src/App.tsx.</p>
           <Primary />
           <h2>Основные пропсы</h2>
           <ArgTypes />

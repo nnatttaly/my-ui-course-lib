@@ -26,13 +26,13 @@ const meta = {
   argTypes: {
     children: {
       control: "text",
-      description: "Содержимое кнопки: текст или другие React-элементы.",
+      description: "Содержимое кнопки.",
       table: { type: { summary: "ReactNode" } },
     },
     variant: {
       control: "select",
       options: VARIANTS,
-      description: "Оформление: заливка, обводка или текстовая кнопка.",
+      description: "Вариант оформления.",
       table: {
         type: { summary: VARIANTS.map((value) => `"${value}"`).join(" | ") },
       },
@@ -40,24 +40,24 @@ const meta = {
     size: {
       control: "select",
       options: SIZES,
-      description: "Размер кнопки: маленький, средний или большой.",
+      description: "Размер кнопки.",
       table: {
         type: { summary: SIZES.map((value) => `"${value}"`).join(" | ") },
       },
     },
     disabled: {
       control: "boolean",
-      description: "Отключает взаимодействие и вызов onClick.",
+      description: "Отключает кнопку.",
       table: { defaultValue: { summary: "false" } },
     },
     onClick: {
       control: false,
-      description: "Обработчик нажатия. В Storybook вызов виден в Actions.",
+      description: "Обработчик нажатия.",
       table: { type: { summary: "(event: React.MouseEvent) => void" } },
     },
     as: {
       control: false,
-      description: "HTML-элемент: button или a. Для ссылки передайте href.",
+      description: "HTML-элемент. Для ссылки нужен href.",
       table: {
         type: { summary: '"button" | "a"' },
         defaultValue: { summary: '"button"' },
@@ -65,8 +65,7 @@ const meta = {
     },
     icon: {
       control: false,
-      description:
-        "Декоративная иконка перед текстом. Для кнопки без текста задайте aria-label.",
+      description: "Иконка перед текстом. Без текста нужен aria-label.",
       table: { type: { summary: "ReactNode" } },
     },
   },
@@ -74,10 +73,7 @@ const meta = {
     controls: { include: ["children", "variant", "size", "disabled"] },
     docs: {
       description: {
-        component:
-          "Кнопка с тремя вариантами оформления, тремя размерами и поддержкой иконки. " +
-          "Цвета и размеры задаёт ThemeProvider; для смены темы используйте useTheme().setTheme. " +
-          "Поддерживает нативные пропсы выбранного элемента и ref.",
+        component: "Кнопка с вариантами оформления, размерами и иконкой.",
       },
       argTypes: {
         include: [
