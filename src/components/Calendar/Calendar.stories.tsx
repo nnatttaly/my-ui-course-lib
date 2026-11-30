@@ -4,6 +4,7 @@ import { fn } from "storybook/test";
 import { useLocale } from "../../locale";
 import { Calendar } from "./Calendar";
 import type { CalendarProps } from "./Calendar.types";
+import usageExample from "../../../.storybook/examples/CalendarExample.tsx?raw";
 
 function SelectedDate({ value }: Pick<CalendarProps, "value">) {
   const { locale } = useLocale();
@@ -23,6 +24,7 @@ function SelectedDate({ value }: Pick<CalendarProps, "value">) {
 const meta = {
   title: "Компоненты/Calendar",
   component: Calendar,
+  tags: ["autodocs"],
   args: {
     value: new Date(2026, 10, 17),
     month: new Date(2026, 10, 1),
@@ -30,7 +32,70 @@ const meta = {
     onMonthChange: fn(),
     autoFocus: false,
   },
-  parameters: { controls: { disable: true } },
+  argTypes: {
+    value: {
+      description: "Выбранная дата или null. Значением управляет родитель.",
+      table: { type: { summary: "Date | null" } },
+    },
+    onValueChange: {
+      description:
+        "Получает выбранную дату. Передайте её в состояние родителя.",
+      table: { type: { summary: "(date: Date) => void" } },
+    },
+    month: {
+      description:
+        "Показанный месяц. Без пропса календарь управляет им сам, начиная с value или сегодняшней даты.",
+      table: { type: { summary: "Date" } },
+    },
+    onMonthChange: {
+      description:
+        "Вызывается при смене показанного месяца и получает его первое число. При переданном month обновляйте его здесь.",
+      table: { type: { summary: "(month: Date) => void" } },
+    },
+    minDate: {
+      description:
+        "Минимальная доступная дата включительно. Время суток не учитывается.",
+      table: { type: { summary: "Date" } },
+    },
+    maxDate: {
+      description:
+        "Максимальная доступная дата включительно. Время суток не учитывается.",
+      table: { type: { summary: "Date" } },
+    },
+    isDateDisabled: {
+      description: "Дополнительно запрещает выбор дня, если возвращает true.",
+      table: { type: { summary: "(date: Date) => boolean" } },
+    },
+    autoFocus: {
+      description:
+        "Устанавливает фокус на день при первом появлении календаря.",
+      table: { defaultValue: { summary: "false" } },
+    },
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        component:
+          "Календарь для выбора одной даты с листанием месяцев и кнопкой «Сегодня». " +
+          "Листание не меняет выбранную дату. ThemeProvider задаёт светлую или тёмную тему, " +
+          "LocaleContext — язык, начало недели и направление текста. Доступны ruRU, enUS и arEG (RTL). " +
+          "С клавиатуры: стрелки перемещают фокус, Enter или пробел выбирают день.",
+      },
+      argTypes: {
+        include: [
+          "value",
+          "onValueChange",
+          "month",
+          "onMonthChange",
+          "minDate",
+          "maxDate",
+          "isDateDisabled",
+          "autoFocus",
+        ],
+      },
+    },
+  },
   render: function CalendarStory() {
     const [args, updateArgs] = useArgs<CalendarProps>();
 
@@ -56,7 +121,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { name: "Выбор даты" };
+export const Playground: Story = {
+  name: "Выбор даты",
+  parameters: {
+    docs: {
+      canvas: { sourceState: "shown" },
+      source: {
+        // Пути в исходнике примера приводим к расположению src/App.tsx.
+        code: usageExample.replaceAll("../../src/", "./"),
+        language: "tsx",
+        type: "code",
+      },
+    },
+  },
+};
 
 export const Empty: Story = {
   name: "Без выбранной даты",
@@ -73,5 +151,7 @@ export const DateRange: Story = {
 
 export const AutoFocus: Story = {
   name: "Автофокус при появлении",
+  // На общей странице Docs автофокус прокручивал бы страницу к этой истории.
+  tags: ["!autodocs"],
   args: { autoFocus: true },
 };

@@ -1,4 +1,11 @@
 import type { Preview } from "@storybook/react-vite";
+import {
+  ArgTypes,
+  Description,
+  Primary,
+  Stories,
+  Title,
+} from "@storybook/addon-docs/blocks";
 import { ThemeProvider } from "../src/theme";
 import { arEG, enUS, LocaleContext, ruRU } from "../src/locale";
 import "../src/index.css";
@@ -10,6 +17,20 @@ const preview: Preview = {
   parameters: {
     layout: "fullscreen",
     controls: { expanded: true },
+    docs: {
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <h2>Пример использования</h2>
+          <p>Код примера можно целиком вставить в src/App.tsx.</p>
+          <Primary />
+          <h2>Основные пропсы</h2>
+          <ArgTypes />
+          <Stories title="Другие примеры" includePrimary={false} />
+        </>
+      ),
+    },
   },
   globalTypes: {
     theme: {
@@ -47,7 +68,13 @@ const preview: Preview = {
 
       return (
         // defaultTheme применяется только при монтировании провайдера.
-        <ThemeProvider key={theme} defaultTheme={theme}>
+        <ThemeProvider
+          key={theme}
+          defaultTheme={theme}
+          className={
+            context.viewMode === "docs" ? "storybook-docs-theme" : undefined
+          }
+        >
           <LocaleContext value={locale}>
             <div
               className="storybook-stage"

@@ -2,6 +2,10 @@
   padding: 24px;
 }
 
+.storybook-docs-theme {
+  min-height: 0;
+}
+
 .storybook-table-scroll {
   overflow-x: auto;
 }
